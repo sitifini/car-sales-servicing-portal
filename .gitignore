@@ -1,0 +1,22 @@
+# Node
+node_modules/
+dist/
+
+# Angular
+.angular/
+.vscode/
+
+# Java
+target/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+
+# Env
+.env
