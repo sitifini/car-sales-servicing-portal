@@ -2,11 +2,24 @@
   <h2>Create Booking</h2>
 
   <form (ngSubmit)="onCreateBooking()">
+
+    <div>
+      <label>Category</label>
+      <select name="categoryId" [(ngModel)]="selectedCategoryId" (change)="filterCars()">
+        <option [ngValue]="null">All Categories</option>
+        <option *ngFor="let category of categories" [ngValue]="category.categoryId">
+          {{ category.categoryName }}
+        </option>
+      </select>
+    </div>
+
+    <br>
+
     <div>
       <label>Select Car</label>
       <select name="carId" [(ngModel)]="carId">
         <option [ngValue]="null">-- Select a car --</option>
-        <option *ngFor="let car of cars" [ngValue]="car.carId">
+        <option *ngFor="let car of filteredCars" [ngValue]="car.carId">
           {{ car.make }} {{ car.model }} ({{ car.year }}) - K{{ car.price }}
         </option>
       </select>
