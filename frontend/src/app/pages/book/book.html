@@ -1,0 +1,31 @@
+<h2>Create Booking</h2>
+
+<form (ngSubmit)="onCreateBooking()">
+  <div>
+    <label>Car ID</label><br>
+    <input type="number" name="carId" [(ngModel)]="carId">
+  </div>
+
+  <br>
+
+  <div>
+    <label>Booking Type</label><br>
+    <select name="bookingType" [(ngModel)]="bookingType">
+      <option value="TEST_DRIVE">Test Drive</option>
+      <option value="SERVICE">Service</option>
+    </select>
+  </div>
+
+  <br>
+
+  <div>
+    <label>Scheduled Time</label><br>
+    <input type="datetime-local" name="scheduledTime" [(ngModel)]="scheduledTime">
+  </div>
+
+  <br>
+
+  <button type="submit">Create Booking</button>
+</form>
+
+<p>{{ message }}</p>

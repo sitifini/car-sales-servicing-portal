@@ -1,0 +1,29 @@
+<h2>My Bookings</h2>
+
+<p>{{ message }}</p>
+
+<table border="1" cellpadding="8" *ngIf="bookings.length > 0">
+  <thead>
+    <tr>
+      <th>Booking ID</th>
+      <th>Car ID</th>
+      <th>Type</th>
+      <th>Scheduled Time</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let booking of bookings">
+      <td>{{ booking.bookingId }}</td>
+      <td>{{ booking.carId }}</td>
+      <td>{{ booking.bookingType }}</td>
+      <td>{{ booking.scheduledTime }}</td>
+      <td>{{ booking.bookingStatus }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="bookings.length === 0 && !message">
+  No bookings found.
+</p>

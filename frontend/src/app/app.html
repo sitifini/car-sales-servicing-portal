@@ -1,0 +1,12 @@
+<nav>
+  <a routerLink="/login">Login</a> |
+  <a routerLink="/register">Register</a> |
+  <a routerLink="/book">Book</a> |
+  <a routerLink="/my-bookings">My Bookings</a> |
+
+  <button *ngIf="auth.isLoggedIn()" (click)="logout()">Logout</button>
+</nav>
+
+<hr>
+
+<router-outlet></router-outlet>
