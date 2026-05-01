@@ -3,8 +3,13 @@
 
   <form (ngSubmit)="onCreateBooking()">
     <div>
-      <label>Car ID</label>
-      <input type="number" name="carId" [(ngModel)]="carId">
+      <label>Select Car</label>
+      <select name="carId" [(ngModel)]="carId">
+        <option [ngValue]="null">-- Select a car --</option>
+        <option *ngFor="let car of cars" [ngValue]="car.carId">
+          {{ car.make }} {{ car.model }} ({{ car.year }}) - K{{ car.price }}
+        </option>
+      </select>
     </div>
 
     <br>
@@ -26,8 +31,10 @@
 
     <br>
 
-    <button type="submit">Create Booking</button>
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Creating...' : 'Create Booking' }}
+    </button>
   </form>
 
-  <p class="message">{{ message }}</p>
+  <p [class.error]="isError" class="message">{{ message }}</p>
 </div>

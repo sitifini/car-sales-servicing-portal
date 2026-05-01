@@ -9,6 +9,15 @@ interface BookingResponse {
   scheduledTime: string;
   bookingStatus: string;
 }
+interface Car {
+  carId: number;
+  categoryId: number;
+  make: string;
+  model: string;
+  year: number;
+  price: number;
+  listingStatus: string;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -39,6 +48,14 @@ export class Booking {
   });
 
   return this.http.get<BookingResponse[]>(this.apiUrl, { headers });
+}
+
+getAvailableCars(): Observable<Car[]> {
+  return this.http.get<Car[]>('http://localhost:8080/api/cars/available');
+}
+
+getCategories(): Observable<any[]> {
+  return this.http.get<any[]>('http://localhost:8080/api/categories');
 }
 
 }
