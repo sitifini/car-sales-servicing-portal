@@ -1,12 +1,18 @@
 <nav>
-  <a routerLink="/login">Login</a> |
-  <a routerLink="/register">Register</a> |
-  <a routerLink="/book">Book</a> |
-  <a routerLink="/my-bookings">My Bookings</a> |
+  <div style="display: flex; justify-content: space-between; align-items: center;">
 
-  <button *ngIf="auth.isLoggedIn()" (click)="logout()">Logout</button>
+    <div>
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+      <a routerLink="/book">Book</a>
+      <a routerLink="/my-bookings">My Bookings</a>
+    </div>
+
+    <div>
+      <button *ngIf="auth.isLoggedIn()" (click)="logout()">Logout</button>
+    </div>
+
+  </div>
 </nav>
-
-<hr>
 
 <router-outlet></router-outlet>
