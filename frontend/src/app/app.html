@@ -14,5 +14,7 @@
 
   </div>
 </nav>
-
+<p style="text-align: center; margin-top: 10px;" *ngIf="auth.isLoggedIn()">
+  You are logged in
+</p>
 <router-outlet></router-outlet>
