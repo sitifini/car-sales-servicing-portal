@@ -33,8 +33,7 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**", "/api/cars/**", "/api/categories/**").permitAll()
-                .anyRequest().authenticated()
+                .requestMatchers("/api/auth/**", "/api/cars/**", "/api/categories/**", "/api/admin/**").permitAll()                .anyRequest().authenticated()
         )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
