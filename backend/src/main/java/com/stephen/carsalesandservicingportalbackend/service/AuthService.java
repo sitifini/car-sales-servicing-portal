@@ -5,6 +5,7 @@ import com.stephen.carsalesandservicingportalbackend.dto.RegisterRequest;
 import com.stephen.carsalesandservicingportalbackend.entity.User;
 import com.stephen.carsalesandservicingportalbackend.repository.UserRepository;
 import com.stephen.carsalesandservicingportalbackend.security.JwtService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -12,10 +13,16 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final JwtService jwtService;
+    private final PasswordEncoder passwordEncoder;
 
-    public AuthService(UserRepository userRepository, JwtService jwtService) {
+    public AuthService(
+            UserRepository userRepository,
+            JwtService jwtService,
+            PasswordEncoder passwordEncoder
+    ) {
         this.userRepository = userRepository;
         this.jwtService = jwtService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public String register(RegisterRequest request) {
@@ -25,7 +32,7 @@ public class AuthService {
 
         User user = new User();
         user.setUserEmail(request.getUserEmail());
-        user.setUserPassword(request.getUserPassword());
+        user.setUserPassword(passwordEncoder.encode(request.getUserPassword()));
         user.setAcctStatus("ACTIVE");
 
         userRepository.save(user);
@@ -41,7 +48,7 @@ public class AuthService {
             return null;
         }
 
-        if (!user.getUserPassword().equals(request.getUserPassword())) {
+        if (!passwordEncoder.matches(request.getUserPassword(), user.getUserPassword())) {
             return null;
         }
 
