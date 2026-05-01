@@ -1,0 +1,57 @@
+<div class="page-container">
+  <h2>Admin - Car Management</h2>
+
+  <h3>Add Car</h3>
+
+  <form (ngSubmit)="createCar()">
+    <label>Category ID</label>
+    <input type="number" name="categoryId" [(ngModel)]="categoryId">
+
+    <br><br>
+
+    <label>Make</label>
+    <input type="text" name="make" [(ngModel)]="make">
+
+    <br><br>
+
+    <label>Model</label>
+    <input type="text" name="model" [(ngModel)]="model">
+
+    <br><br>
+
+    <label>Year</label>
+    <input type="number" name="year" [(ngModel)]="year">
+
+    <br><br>
+
+    <label>Price</label>
+    <input type="number" name="price" [(ngModel)]="price">
+
+    <br><br>
+
+    <button type="submit">Add Car</button>
+  </form>
+
+  <hr>
+
+  <h3>Update Car Status</h3>
+
+  <form (ngSubmit)="updateStatus()">
+    <label>Car ID</label>
+    <input type="number" name="carId" [(ngModel)]="carId">
+
+    <br><br>
+
+    <label>Status</label>
+    <select name="status" [(ngModel)]="status">
+      <option value="AVAILABLE">Available</option>
+      <option value="SOLD">Sold</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Update Status</button>
+  </form>
+
+  <p [class.error]="isError" class="message">{{ message }}</p>
+</div>
