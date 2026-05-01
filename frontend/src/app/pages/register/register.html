@@ -1,21 +1,25 @@
-<h2>Register</h2>
+<div class="page-container">
+  <h2>Register</h2>
 
-<form (ngSubmit)="onRegister()">
-  <div>
-    <label>Email</label><br>
-    <input type="email" name="userEmail" [(ngModel)]="userEmail">
-  </div>
+  <form (ngSubmit)="onRegister()">
+    <div>
+      <label>Email</label>
+      <input type="email" name="userEmail" [(ngModel)]="userEmail">
+    </div>
 
-  <br>
+    <br>
 
-  <div>
-    <label>Password</label><br>
-    <input type="password" name="userPassword" [(ngModel)]="userPassword">
-  </div>
+    <div>
+      <label>Password</label>
+      <input type="password" name="userPassword" [(ngModel)]="userPassword">
+    </div>
 
-  <br>
+    <br>
 
-  <button type="submit">Register</button>
-</form>
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Registering...' : 'Register' }}
+    </button>
+  </form>
 
-<p>{{ message }}</p>
+  <p [class.error]="isError" class="message">{{ message }}</p>
+</div>

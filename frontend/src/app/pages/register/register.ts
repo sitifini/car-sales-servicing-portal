@@ -12,22 +12,28 @@ export class Register {
   userEmail = '';
   userPassword = '';
   message = '';
+  isError = false;
+  loading = false;
 
   constructor(private auth: Auth) {}
 
   onRegister() {
+    this.loading = true;
+
     this.auth.register(this.userEmail, this.userPassword).subscribe({
       next: (response) => {
+        this.loading = false;
         this.message = response.message;
-        console.log(response);
+        this.isError = false;
 
         if (response.token) {
           localStorage.setItem('token', response.token);
         }
       },
-      error: (error) => {
-        console.error(error);
+      error: () => {
+        this.loading = false;
         this.message = 'Registration failed';
+        this.isError = true;
       }
     });
   }
