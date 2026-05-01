@@ -6,7 +6,7 @@
       <a routerLink="/register">Register</a>
       <a routerLink="/book">Book</a>
       <a routerLink="/my-bookings">My Bookings</a>
-      <a routerLink="/admin">Admin</a>
+      <a *ngIf="auth.isAdmin()" routerLink="/admin">Admin</a>
     </div>
 
     <div>

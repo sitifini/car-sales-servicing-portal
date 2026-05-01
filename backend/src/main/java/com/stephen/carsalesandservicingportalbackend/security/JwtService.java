@@ -1,5 +1,6 @@
 package com.stephen.carsalesandservicingportalbackend.security;
 
+import com.stephen.carsalesandservicingportalbackend.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -19,9 +20,10 @@ public class JwtService {
     @Value("${jwt.expiration}")
     private long jwtExpiration;
 
-    public String generateToken(String userEmail) {
+    public String generateToken(User user) {
         return Jwts.builder()
-                .subject(userEmail)
+                .subject(user.getUserEmail())
+                .claim("role", user.getUserRole().name())
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + jwtExpiration))
                 .signWith(getSigningKey())
@@ -30,6 +32,10 @@ public class JwtService {
 
     public String extractUserEmail(String token) {
         return extractClaims(token).getSubject();
+    }
+
+    public String extractRole(String token) {
+        return extractClaims(token).get("role", String.class);
     }
 
     public boolean isTokenValid(String token) {

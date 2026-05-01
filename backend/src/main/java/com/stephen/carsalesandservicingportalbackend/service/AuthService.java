@@ -37,7 +37,7 @@ public class AuthService {
 
         userRepository.save(user);
 
-        return jwtService.generateToken(user.getUserEmail());
+        return jwtService.generateToken(user);
     }
 
     public String login(LoginRequest request) {
@@ -52,6 +52,6 @@ public class AuthService {
             return null;
         }
 
-        return jwtService.generateToken(user.getUserEmail());
+        return jwtService.generateToken(user);
     }
 }
