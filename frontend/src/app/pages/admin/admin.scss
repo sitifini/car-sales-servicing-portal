@@ -1,0 +1,95 @@
+.admin-container {
+  max-width: 1150px;
+  margin: 30px auto;
+  padding: 24px;
+}
+
+.admin-container h2 {
+  margin-bottom: 20px;
+  color: #111827;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tabs button {
+  background: #e5e7eb;
+  color: #111827;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.tabs button.active {
+  background: #2563eb;
+  color: white;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.admin-card {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+.admin-card h3 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: #1f2937;
+}
+
+.admin-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-card label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.admin-card input,
+.admin-card select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+.admin-card button {
+  margin-top: 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.bookings-section {
+  margin-top: 10px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+td button {
+  margin-right: 8px;
+  margin-bottom: 6px;
+}
+
+.message {
+  margin-bottom: 18px;
+}

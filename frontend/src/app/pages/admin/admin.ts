@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
@@ -9,7 +9,10 @@ import { CommonModule } from '@angular/common';
   templateUrl: './admin.html',
   styleUrl: './admin.scss'
 })
-export class Admin {
+export class Admin implements OnInit {
+
+  activeTab: 'cars' | 'bookings' = 'cars';
+
   categoryId = 1;
   make = '';
   model = '';
@@ -19,12 +22,27 @@ export class Admin {
   carId: number | null = null;
   status = 'AVAILABLE';
 
+  bookings: any[] = [];
+
   message = '';
   isError = false;
 
-  private apiUrl = 'http://localhost:8080/api/admin/cars';
+  private carApiUrl = 'http://localhost:8080/api/admin/cars';
+  private bookingApiUrl = 'http://localhost:8080/api/admin/bookings';
 
   constructor(private http: HttpClient) {}
+
+  ngOnInit() {
+    this.loadBookings();
+  }
+
+  setTab(tab: 'cars' | 'bookings') {
+    this.activeTab = tab;
+
+    if (tab === 'bookings') {
+      this.loadBookings();
+    }
+  }
 
   private getHeaders() {
     const token = localStorage.getItem('token');
@@ -35,7 +53,7 @@ export class Admin {
   }
 
   createCar() {
-    this.http.post(this.apiUrl, {
+    this.http.post(this.carApiUrl, {
       categoryId: this.categoryId,
       make: this.make,
       model: this.model,
@@ -60,15 +78,56 @@ export class Admin {
       return;
     }
 
-    this.http.put(`${this.apiUrl}/${this.carId}/status?status=${this.status}`, {}, {
-      headers: this.getHeaders()
-    }).subscribe({
+    this.http.put(
+      `${this.carApiUrl}/${this.carId}/status?status=${this.status}`,
+      {},
+      { headers: this.getHeaders() }
+    ).subscribe({
       next: () => {
         this.message = 'Car status updated successfully';
         this.isError = false;
       },
       error: () => {
         this.message = 'Failed to update status';
+        this.isError = true;
+      }
+    });
+  }
+
+  loadBookings() {
+    this.http.get<any[]>(this.bookingApiUrl, {
+      headers: this.getHeaders()
+    }).subscribe({
+      next: (response) => {
+        this.bookings = response;
+      },
+      error: () => {
+        this.message = 'Failed to load bookings';
+        this.isError = true;
+      }
+    });
+  }
+
+  changeBookingStatus(bookingId: number, status: string) {
+    this.http.put(
+      `${this.bookingApiUrl}/${bookingId}/status?status=${status}`,
+      {},
+      { headers: this.getHeaders() }
+    ).subscribe({
+      next: () => {
+        this.message = 'Booking status updated';
+        this.isError = false;
+
+        const booking = this.bookings.find(
+          b => b.bookingId === bookingId
+        );
+
+        if (booking) {
+          booking.bookingStatus = status;
+        }
+      },
+      error: () => {
+        this.message = 'Failed to update booking';
         this.isError = true;
       }
     });
