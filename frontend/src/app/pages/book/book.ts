@@ -48,10 +48,10 @@ export class Book implements OnInit {
         this.cars = response;
         this.filteredCars = response;
       },
-      error: (error) => {
-      this.message = error.error || 'Failed to load cars';
-      this.isError = true;
-    }
+      error: () => {
+        this.message = 'Failed to load cars';
+        this.isError = true;
+      }
     });
   }
 
@@ -70,7 +70,7 @@ export class Book implements OnInit {
 
   onCreateBooking() {
     if (!this.carId) {
-      this.message = 'Please select a car';
+      this.message = 'Please select an available car';
       this.isError = true;
       return;
     }
@@ -95,12 +95,7 @@ export class Book implements OnInit {
       },
       error: (error) => {
         this.loading = false;
-        if (error.error) {
-          this.message = error.error;
-        } else {
-          this.message = 'Failed to create booking';
-        }
-
+        this.message = error.error || 'Failed to create booking';
         this.isError = true;
       }
     });

@@ -38,8 +38,15 @@
 
         <form (ngSubmit)="createCar()">
 
-          <label>Category ID</label>
-          <input type="number" name="categoryId" [(ngModel)]="categoryId">
+          <label>Category</label>
+          <select name="categoryId" [(ngModel)]="categoryId">
+            <option [ngValue]="null">-- Select category --</option>
+            <option
+              *ngFor="let category of categories"
+              [ngValue]="category.categoryId">
+              {{ category.categoryName }}
+            </option>
+          </select>
 
           <label>Make</label>
           <input type="text" name="make" [(ngModel)]="make">
@@ -61,12 +68,19 @@
 
       <section class="admin-card">
 
-        <h3>Update Car Status</h3>
+        <h3>Update / Remove Car</h3>
 
         <form (ngSubmit)="updateStatus()">
 
-          <label>Car ID</label>
-          <input type="number" name="carId" [(ngModel)]="carId">
+          <label>Select Car</label>
+          <select name="carId" [(ngModel)]="carId">
+            <option [ngValue]="null">-- Select car --</option>
+            <option
+              *ngFor="let car of cars"
+              [ngValue]="car.carId">
+              {{ car.make }} {{ car.model }} ({{ car.year }}) - {{ car.listingStatus }}
+            </option>
+          </select>
 
           <label>Status</label>
           <select name="status" [(ngModel)]="status">
@@ -77,6 +91,12 @@
           <button type="submit">Update Status</button>
 
         </form>
+
+        <br>
+
+        <button type="button" (click)="removeCar()">
+          Remove Car
+        </button>
 
       </section>
 

@@ -25,8 +25,8 @@ public class CarService {
     }
 
     public Car createCar(CarRequest request) {
-
         Car car = new Car();
+
         car.setCategoryId(request.getCategoryId());
         car.setMake(request.getMake());
         car.setModel(request.getModel());
@@ -38,11 +38,20 @@ public class CarService {
     }
 
     public Car updateCarStatus(Long carId, String status) {
-
         Car car = carRepository.findById(carId)
-                .orElseThrow(() -> new RuntimeException("Car not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Car not found"));
 
-        car.setListingStatus(status);
+        car.setListingStatus(status.toUpperCase());
+
+        return carRepository.save(car);
+    }
+
+    public Car removeCar(Long carId) {
+        Car car = carRepository.findById(carId)
+                .orElseThrow(() -> new IllegalArgumentException("Car not found"));
+
+        car.setListingStatus("REMOVED");
+
         return carRepository.save(car);
     }
 }

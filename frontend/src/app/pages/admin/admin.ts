@@ -13,7 +13,10 @@ export class Admin implements OnInit {
 
   activeTab: 'cars' | 'bookings' | 'users' = 'cars';
 
-  categoryId = 1;
+  categories: any[] = [];
+  cars: any[] = [];
+
+  categoryId: number | null = null;
   make = '';
   model = '';
   year: number | null = null;
@@ -31,12 +34,16 @@ export class Admin implements OnInit {
   isError = false;
 
   private carApiUrl = 'http://localhost:8080/api/admin/cars';
+  private publicCarApiUrl = 'http://localhost:8080/api/cars';
+  private categoryApiUrl = 'http://localhost:8080/api/categories';
   private bookingApiUrl = 'http://localhost:8080/api/admin/bookings';
   private userApiUrl = 'http://localhost:8080/api/admin/users';
 
   constructor(private http: HttpClient) {}
 
   ngOnInit() {
+    this.loadCategories();
+    this.loadCars();
     this.loadBookings();
   }
 
@@ -45,6 +52,11 @@ export class Admin implements OnInit {
 
     if (tab === 'bookings') {
       this.loadBookings();
+    }
+
+    if (tab === 'cars') {
+      this.loadCars();
+      this.loadCategories();
     }
   }
 
@@ -56,7 +68,37 @@ export class Admin implements OnInit {
     });
   }
 
+  loadCategories() {
+    this.http.get<any[]>(this.categoryApiUrl).subscribe({
+      next: (response) => {
+        this.categories = response;
+      },
+      error: () => {
+        this.message = 'Failed to load categories';
+        this.isError = true;
+      }
+    });
+  }
+
+  loadCars() {
+    this.http.get<any[]>(this.publicCarApiUrl).subscribe({
+      next: (response) => {
+        this.cars = response;
+      },
+      error: () => {
+        this.message = 'Failed to load cars';
+        this.isError = true;
+      }
+    });
+  }
+
   createCar() {
+    if (!this.categoryId) {
+      this.message = 'Please select a category';
+      this.isError = true;
+      return;
+    }
+
     this.http.post(this.carApiUrl, {
       categoryId: this.categoryId,
       make: this.make,
@@ -67,6 +109,13 @@ export class Admin implements OnInit {
       next: () => {
         this.message = 'Car added successfully';
         this.isError = false;
+
+        this.make = '';
+        this.model = '';
+        this.year = null;
+        this.price = null;
+
+        this.loadCars();
       },
       error: () => {
         this.message = 'Failed to add car';
@@ -77,7 +126,7 @@ export class Admin implements OnInit {
 
   updateStatus() {
     if (!this.carId) {
-      this.message = 'Enter car ID';
+      this.message = 'Please select a car';
       this.isError = true;
       return;
     }
@@ -90,9 +139,35 @@ export class Admin implements OnInit {
       next: () => {
         this.message = 'Car status updated successfully';
         this.isError = false;
+        this.loadCars();
       },
       error: () => {
         this.message = 'Failed to update status';
+        this.isError = true;
+      }
+    });
+  }
+
+  removeCar() {
+    if (!this.carId) {
+      this.message = 'Please select a car';
+      this.isError = true;
+      return;
+    }
+
+    this.http.put(
+      `${this.carApiUrl}/${this.carId}/remove`,
+      {},
+      { headers: this.getHeaders() }
+    ).subscribe({
+      next: () => {
+        this.message = 'Car removed successfully';
+        this.isError = false;
+        this.carId = null;
+        this.loadCars();
+      },
+      error: () => {
+        this.message = 'Failed to remove car';
         this.isError = true;
       }
     });
