@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
 })
 export class Admin implements OnInit {
 
-  activeTab: 'cars' | 'bookings' = 'cars';
+  activeTab: 'cars' | 'bookings' | 'users' = 'cars';
 
   categoryId = 1;
   make = '';
@@ -22,6 +22,9 @@ export class Admin implements OnInit {
   carId: number | null = null;
   status = 'AVAILABLE';
 
+  userId: number | null = null;
+  userStatus = 'ACTIVE';
+
   bookings: any[] = [];
 
   message = '';
@@ -29,6 +32,7 @@ export class Admin implements OnInit {
 
   private carApiUrl = 'http://localhost:8080/api/admin/cars';
   private bookingApiUrl = 'http://localhost:8080/api/admin/bookings';
+  private userApiUrl = 'http://localhost:8080/api/admin/users';
 
   constructor(private http: HttpClient) {}
 
@@ -36,7 +40,7 @@ export class Admin implements OnInit {
     this.loadBookings();
   }
 
-  setTab(tab: 'cars' | 'bookings') {
+  setTab(tab: 'cars' | 'bookings' | 'users') {
     this.activeTab = tab;
 
     if (tab === 'bookings') {
@@ -128,6 +132,29 @@ export class Admin implements OnInit {
       },
       error: () => {
         this.message = 'Failed to update booking';
+        this.isError = true;
+      }
+    });
+  }
+
+  updateUserStatus() {
+    if (!this.userId) {
+      this.message = 'Enter user ID';
+      this.isError = true;
+      return;
+    }
+
+    this.http.put(
+      `${this.userApiUrl}/${this.userId}/status?status=${this.userStatus}`,
+      {},
+      { headers: this.getHeaders() }
+    ).subscribe({
+      next: () => {
+        this.message = 'User status updated successfully';
+        this.isError = false;
+      },
+      error: () => {
+        this.message = 'Failed to update user status';
         this.isError = true;
       }
     });

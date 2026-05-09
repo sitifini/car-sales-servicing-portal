@@ -11,22 +11,22 @@
     <button
       [class.active]="activeTab === 'cars'"
       (click)="setTab('cars')">
-
       Car Management
-
     </button>
 
     <button
       [class.active]="activeTab === 'bookings'"
       (click)="setTab('bookings')">
-
       Booking Management
+    </button>
 
+    <button
+      [class.active]="activeTab === 'users'"
+      (click)="setTab('users')">
+      User Management
     </button>
 
   </div>
-
-  <!-- CAR MANAGEMENT -->
 
   <div *ngIf="activeTab === 'cars'">
 
@@ -39,38 +39,21 @@
         <form (ngSubmit)="createCar()">
 
           <label>Category ID</label>
-          <input
-            type="number"
-            name="categoryId"
-            [(ngModel)]="categoryId">
+          <input type="number" name="categoryId" [(ngModel)]="categoryId">
 
           <label>Make</label>
-          <input
-            type="text"
-            name="make"
-            [(ngModel)]="make">
+          <input type="text" name="make" [(ngModel)]="make">
 
           <label>Model</label>
-          <input
-            type="text"
-            name="model"
-            [(ngModel)]="model">
+          <input type="text" name="model" [(ngModel)]="model">
 
           <label>Year</label>
-          <input
-            type="number"
-            name="year"
-            [(ngModel)]="year">
+          <input type="number" name="year" [(ngModel)]="year">
 
           <label>Price</label>
-          <input
-            type="number"
-            name="price"
-            [(ngModel)]="price">
+          <input type="number" name="price" [(ngModel)]="price">
 
-          <button type="submit">
-            Add Car
-          </button>
+          <button type="submit">Add Car</button>
 
         </form>
 
@@ -83,30 +66,15 @@
         <form (ngSubmit)="updateStatus()">
 
           <label>Car ID</label>
-          <input
-            type="number"
-            name="carId"
-            [(ngModel)]="carId">
+          <input type="number" name="carId" [(ngModel)]="carId">
 
           <label>Status</label>
-
-          <select
-            name="status"
-            [(ngModel)]="status">
-
-            <option value="AVAILABLE">
-              Available
-            </option>
-
-            <option value="SOLD">
-              Sold
-            </option>
-
+          <select name="status" [(ngModel)]="status">
+            <option value="AVAILABLE">Available</option>
+            <option value="SOLD">Sold</option>
           </select>
 
-          <button type="submit">
-            Update Status
-          </button>
+          <button type="submit">Update Status</button>
 
         </form>
 
@@ -115,8 +83,6 @@
     </div>
 
   </div>
-
-  <!-- BOOKING MANAGEMENT -->
 
   <div *ngIf="activeTab === 'bookings'">
 
@@ -145,33 +111,20 @@
             <tr *ngFor="let booking of bookings">
 
               <td>{{ booking.bookingId }}</td>
-
               <td>{{ booking.user.userEmail }}</td>
-
               <td>{{ booking.carId }}</td>
-
               <td>{{ booking.bookingType }}</td>
-
               <td>{{ booking.scheduledTime | date:'medium' }}</td>
-
               <td>{{ booking.bookingStatus }}</td>
 
               <td>
-
-                <button
-                  (click)="changeBookingStatus(booking.bookingId, 'COMPLETED')">
-
+                <button (click)="changeBookingStatus(booking.bookingId, 'COMPLETED')">
                   Complete
-
                 </button>
 
-                <button
-                  (click)="changeBookingStatus(booking.bookingId, 'CANCELLED')">
-
+                <button (click)="changeBookingStatus(booking.bookingId, 'CANCELLED')">
                   Cancel
-
                 </button>
-
               </td>
 
             </tr>
@@ -185,6 +138,31 @@
         </p>
 
       </div>
+
+    </section>
+
+  </div>
+
+  <div *ngIf="activeTab === 'users'">
+
+    <section class="admin-card">
+
+      <h3>User Account Management</h3>
+
+      <form (ngSubmit)="updateUserStatus()">
+
+        <label>User ID</label>
+        <input type="number" name="userId" [(ngModel)]="userId">
+
+        <label>Status</label>
+        <select name="userStatus" [(ngModel)]="userStatus">
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+        </select>
+
+        <button type="submit">Update User Status</button>
+
+      </form>
 
     </section>
 
