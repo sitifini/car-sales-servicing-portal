@@ -4,11 +4,11 @@ import { Observable } from 'rxjs';
 
 interface BookingResponse {
   bookingId: number;
-  carId: number;
   bookingType: string;
   scheduledTime: string;
   bookingStatus: string;
 }
+
 interface Car {
   carId: number;
   categoryId: number;
@@ -23,39 +23,82 @@ interface Car {
   providedIn: 'root'
 })
 export class Booking {
-  private apiUrl = 'http://localhost:8080/api/bookings';
+
+  private bookingApiUrl = 'http://localhost:8080/api/bookings';
+  private carApiUrl = 'http://localhost:8080/api/cars';
+  private categoryApiUrl = 'http://localhost:8080/api/categories';
+  private adminBookingApiUrl = 'http://localhost:8080/api/admin/bookings';
 
   constructor(private http: HttpClient) {}
 
-  createBooking(carId: number, bookingType: string, scheduledTime: string): Observable<BookingResponse> {
+  private getAuthHeaders(): HttpHeaders {
     const token = localStorage.getItem('token');
 
-    const headers = new HttpHeaders({
+    return new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-
-    return this.http.post<BookingResponse>(this.apiUrl, {
-      carId,
-      bookingType,
-      scheduledTime
-    }, { headers });
   }
-  getMyBookings(): Observable<BookingResponse[]> {
-  const token = localStorage.getItem('token');
 
-  const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`
-  });
+  createBooking(
+    carId: number,
+    bookingType: string,
+    scheduledTime: string
+  ): Observable<BookingResponse> {
 
-  return this.http.get<BookingResponse[]>(this.apiUrl, { headers });
-}
+    return this.http.post<BookingResponse>(
+      this.bookingApiUrl,
+      {
+        carId,
+        bookingType,
+        scheduledTime
+      },
+      {
+        headers: this.getAuthHeaders()
+      }
+    );
+  }
 
-getAvailableCars(): Observable<Car[]> {
-  return this.http.get<Car[]>('http://localhost:8080/api/cars/available');
-}
+  getMyBookings(): Observable<any[]> {
+    return this.http.get<any[]>(
+      this.bookingApiUrl,
+      {
+        headers: this.getAuthHeaders()
+      }
+    );
+  }
 
-getCategories(): Observable<any[]> {
-  return this.http.get<any[]>('http://localhost:8080/api/categories');
-}
+  getAvailableCars(): Observable<Car[]> {
+    return this.http.get<Car[]>(
+      `${this.carApiUrl}/available`
+    );
+  }
 
+  getCategories(): Observable<any[]> {
+    return this.http.get<any[]>(
+      this.categoryApiUrl
+    );
+  }
+
+  getAllBookings(): Observable<any[]> {
+    return this.http.get<any[]>(
+      this.adminBookingApiUrl,
+      {
+        headers: this.getAuthHeaders()
+      }
+    );
+  }
+
+  updateBookingStatus(
+    bookingId: number,
+    status: string
+  ): Observable<any> {
+
+    return this.http.put(
+      `${this.adminBookingApiUrl}/${bookingId}/status?status=${status}`,
+      {},
+      {
+        headers: this.getAuthHeaders()
+      }
+    );
+  }
 }

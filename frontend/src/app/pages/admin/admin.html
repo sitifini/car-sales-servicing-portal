@@ -1,57 +1,193 @@
-<div class="page-container">
-  <h2>Admin - Car Management</h2>
+<div class="admin-container">
 
-  <h3>Add Car</h3>
+  <h2>Admin Dashboard</h2>
 
-  <form (ngSubmit)="createCar()">
-    <label>Category ID</label>
-    <input type="number" name="categoryId" [(ngModel)]="categoryId">
+  <p [class.error]="isError" class="message">
+    {{ message }}
+  </p>
 
-    <br><br>
+  <div class="tabs">
 
-    <label>Make</label>
-    <input type="text" name="make" [(ngModel)]="make">
+    <button
+      [class.active]="activeTab === 'cars'"
+      (click)="setTab('cars')">
 
-    <br><br>
+      Car Management
 
-    <label>Model</label>
-    <input type="text" name="model" [(ngModel)]="model">
+    </button>
 
-    <br><br>
+    <button
+      [class.active]="activeTab === 'bookings'"
+      (click)="setTab('bookings')">
 
-    <label>Year</label>
-    <input type="number" name="year" [(ngModel)]="year">
+      Booking Management
 
-    <br><br>
+    </button>
 
-    <label>Price</label>
-    <input type="number" name="price" [(ngModel)]="price">
+  </div>
 
-    <br><br>
+  <!-- CAR MANAGEMENT -->
 
-    <button type="submit">Add Car</button>
-  </form>
+  <div *ngIf="activeTab === 'cars'">
 
-  <hr>
+    <div class="admin-grid">
 
-  <h3>Update Car Status</h3>
+      <section class="admin-card">
 
-  <form (ngSubmit)="updateStatus()">
-    <label>Car ID</label>
-    <input type="number" name="carId" [(ngModel)]="carId">
+        <h3>Add Car</h3>
 
-    <br><br>
+        <form (ngSubmit)="createCar()">
 
-    <label>Status</label>
-    <select name="status" [(ngModel)]="status">
-      <option value="AVAILABLE">Available</option>
-      <option value="SOLD">Sold</option>
-    </select>
+          <label>Category ID</label>
+          <input
+            type="number"
+            name="categoryId"
+            [(ngModel)]="categoryId">
 
-    <br><br>
+          <label>Make</label>
+          <input
+            type="text"
+            name="make"
+            [(ngModel)]="make">
 
-    <button type="submit">Update Status</button>
-  </form>
+          <label>Model</label>
+          <input
+            type="text"
+            name="model"
+            [(ngModel)]="model">
 
-  <p [class.error]="isError" class="message">{{ message }}</p>
+          <label>Year</label>
+          <input
+            type="number"
+            name="year"
+            [(ngModel)]="year">
+
+          <label>Price</label>
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="price">
+
+          <button type="submit">
+            Add Car
+          </button>
+
+        </form>
+
+      </section>
+
+      <section class="admin-card">
+
+        <h3>Update Car Status</h3>
+
+        <form (ngSubmit)="updateStatus()">
+
+          <label>Car ID</label>
+          <input
+            type="number"
+            name="carId"
+            [(ngModel)]="carId">
+
+          <label>Status</label>
+
+          <select
+            name="status"
+            [(ngModel)]="status">
+
+            <option value="AVAILABLE">
+              Available
+            </option>
+
+            <option value="SOLD">
+              Sold
+            </option>
+
+          </select>
+
+          <button type="submit">
+            Update Status
+          </button>
+
+        </form>
+
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- BOOKING MANAGEMENT -->
+
+  <div *ngIf="activeTab === 'bookings'">
+
+    <section class="admin-card bookings-section">
+
+      <h3>All Bookings</h3>
+
+      <div class="table-wrapper">
+
+        <table *ngIf="bookings.length > 0">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Car ID</th>
+              <th>Type</th>
+              <th>Scheduled Time</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let booking of bookings">
+
+              <td>{{ booking.bookingId }}</td>
+
+              <td>{{ booking.user.userEmail }}</td>
+
+              <td>{{ booking.carId }}</td>
+
+              <td>{{ booking.bookingType }}</td>
+
+              <td>{{ booking.scheduledTime | date:'medium' }}</td>
+
+              <td>{{ booking.bookingStatus }}</td>
+
+              <td>
+
+                <button
+                  (click)="changeBookingStatus(booking.bookingId, 'COMPLETED')">
+
+                  Complete
+
+                </button>
+
+                <button
+                  (click)="changeBookingStatus(booking.bookingId, 'CANCELLED')">
+
+                  Cancel
+
+                </button>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+        <p *ngIf="bookings.length === 0">
+          No bookings found.
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
 </div>
