@@ -26,13 +26,19 @@ public class AuthService {
     }
 
     public String register(RegisterRequest request) {
+
         if (userRepository.existsByUserEmail(request.getUserEmail())) {
             return null;
         }
 
         User user = new User();
+
         user.setUserEmail(request.getUserEmail());
-        user.setUserPassword(passwordEncoder.encode(request.getUserPassword()));
+
+        user.setUserPassword(
+                passwordEncoder.encode(request.getUserPassword())
+        );
+
         user.setAcctStatus("ACTIVE");
 
         userRepository.save(user);
@@ -41,14 +47,23 @@ public class AuthService {
     }
 
     public String login(LoginRequest request) {
-        User user = userRepository.findByUserEmail(request.getUserEmail())
-                .orElse(null);
+
+        User user = userRepository.findByUserEmail(
+                request.getUserEmail()
+        ).orElse(null);
 
         if (user == null) {
             return null;
         }
 
-        if (!passwordEncoder.matches(request.getUserPassword(), user.getUserPassword())) {
+        if (!"ACTIVE".equalsIgnoreCase(user.getAcctStatus())) {
+            throw new IllegalArgumentException("User inactive");
+        }
+
+        if (!passwordEncoder.matches(
+                request.getUserPassword(),
+                user.getUserPassword()
+        )) {
             return null;
         }
 
