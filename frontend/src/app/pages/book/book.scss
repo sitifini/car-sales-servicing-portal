@@ -1,0 +1,65 @@
+.book-container {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+.page-header {
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  margin: 0;
+  color: #111827;
+}
+
+.page-header p {
+  margin-top: 8px;
+  color: #6b7280;
+}
+
+.booking-card {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.booking-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.booking-card label {
+  font-weight: 700;
+  color: #374151;
+}
+
+.booking-card select,
+.booking-card input {
+  padding: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+}
+
+.booking-card button {
+  margin-top: 10px;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.message {
+  margin-top: 18px;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.error {
+  color: #dc2626;
+}

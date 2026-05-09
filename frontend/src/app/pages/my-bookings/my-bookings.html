@@ -1,31 +1,28 @@
-<div class="page-container">
-  <h2>My Bookings</h2>
+<div class="my-bookings-container">
+  <div class="page-header">
+    <h2>My Bookings</h2>
+    <p>View your test drive and service appointments.</p>
+  </div>
 
-  <p class="message">{{ message }}</p>
+  <p [class.error]="message" class="message">{{ message }}</p>
 
-  <table *ngIf="bookings.length > 0">
-    <thead>
-      <tr>
-        <th>Booking ID</th>
-        <th>Car ID</th>
-        <th>Type</th>
-        <th>Scheduled Time</th>
-        <th>Status</th>
-      </tr>
-    </thead>
+  <div class="booking-cards" *ngIf="bookings.length > 0">
+    <div class="booking-card" *ngFor="let booking of bookings">
+      <div class="card-top">
+        <h3>Booking #{{ booking.bookingId }}</h3>
+        <span class="status">{{ booking.bookingStatus }}</span>
+      </div>
 
-    <tbody>
-      <tr *ngFor="let booking of bookings">
-        <td>{{ booking.bookingId }}</td>
-        <td>{{ booking.carId }}</td>
-        <td>{{ booking.bookingType }}</td>
-        <td>{{ booking.scheduledTime | date:'medium' }}</td>
-        <td>{{ booking.bookingStatus }}</td>
-      </tr>
-    </tbody>
-  </table>
+      <div class="booking-details">
+        <p><strong>Car ID:</strong> {{ booking.carId }}</p>
+        <p><strong>Type:</strong> {{ booking.bookingType }}</p>
+        <p><strong>Scheduled:</strong> {{ booking.scheduledTime | date:'medium' }}</p>
+      </div>
+    </div>
+  </div>
 
-  <p *ngIf="bookings.length === 0 && !message">
-    No bookings found.
-  </p>
+  <div class="empty-state" *ngIf="bookings.length === 0 && !message">
+    <h3>No bookings found</h3>
+    <p>You have not created any bookings yet.</p>
+  </div>
 </div>

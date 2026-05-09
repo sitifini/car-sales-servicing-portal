@@ -1,9 +1,12 @@
-<div class="page-container">
-  <h2>Create Booking</h2>
+<div class="book-container">
+  <div class="page-header">
+    <h2>Create Booking</h2>
+    <p>Select an available car and schedule a test drive or service appointment.</p>
+  </div>
 
-  <form (ngSubmit)="onCreateBooking()">
+  <div class="booking-card">
+    <form (ngSubmit)="onCreateBooking()">
 
-    <div>
       <label>Category</label>
       <select name="categoryId" [(ngModel)]="selectedCategoryId" (change)="filterCars()">
         <option [ngValue]="null">All Categories</option>
@@ -11,43 +14,29 @@
           {{ category.categoryName }}
         </option>
       </select>
-    </div>
 
-    <br>
-
-    <div>
-      <label>Select Car</label>
+      <label>Select Available Car</label>
       <select name="carId" [(ngModel)]="carId">
         <option [ngValue]="null">-- Select a car --</option>
         <option *ngFor="let car of filteredCars" [ngValue]="car.carId">
           {{ car.make }} {{ car.model }} ({{ car.year }}) - K{{ car.price }}
         </option>
       </select>
-    </div>
 
-    <br>
-
-    <div>
       <label>Booking Type</label>
       <select name="bookingType" [(ngModel)]="bookingType">
         <option value="TEST_DRIVE">Test Drive</option>
         <option value="SERVICE">Service</option>
       </select>
-    </div>
 
-    <br>
-
-    <div>
       <label>Scheduled Time</label>
       <input type="datetime-local" name="scheduledTime" [(ngModel)]="scheduledTime">
-    </div>
 
-    <br>
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Creating Booking...' : 'Create Booking' }}
+      </button>
+    </form>
 
-    <button type="submit" [disabled]="loading">
-      {{ loading ? 'Creating...' : 'Create Booking' }}
-    </button>
-  </form>
-
-  <p [class.error]="isError" class="message">{{ message }}</p>
+    <p [class.error]="isError" class="message">{{ message }}</p>
+  </div>
 </div>

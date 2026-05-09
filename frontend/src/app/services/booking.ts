@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 interface BookingResponse {
   bookingId: number;
+  carId: number;
   bookingType: string;
   scheduledTime: string;
   bookingStatus: string;
@@ -23,7 +24,6 @@ interface Car {
   providedIn: 'root'
 })
 export class Booking {
-
   private bookingApiUrl = 'http://localhost:8080/api/bookings';
   private carApiUrl = 'http://localhost:8080/api/cars';
   private categoryApiUrl = 'http://localhost:8080/api/categories';
@@ -44,26 +44,17 @@ export class Booking {
     bookingType: string,
     scheduledTime: string
   ): Observable<BookingResponse> {
-
     return this.http.post<BookingResponse>(
       this.bookingApiUrl,
-      {
-        carId,
-        bookingType,
-        scheduledTime
-      },
-      {
-        headers: this.getAuthHeaders()
-      }
+      { carId, bookingType, scheduledTime },
+      { headers: this.getAuthHeaders() }
     );
   }
 
   getMyBookings(): Observable<any[]> {
     return this.http.get<any[]>(
       this.bookingApiUrl,
-      {
-        headers: this.getAuthHeaders()
-      }
+      { headers: this.getAuthHeaders() }
     );
   }
 
@@ -82,23 +73,15 @@ export class Booking {
   getAllBookings(): Observable<any[]> {
     return this.http.get<any[]>(
       this.adminBookingApiUrl,
-      {
-        headers: this.getAuthHeaders()
-      }
+      { headers: this.getAuthHeaders() }
     );
   }
 
-  updateBookingStatus(
-    bookingId: number,
-    status: string
-  ): Observable<any> {
-
+  updateBookingStatus(bookingId: number, status: string): Observable<any> {
     return this.http.put(
       `${this.adminBookingApiUrl}/${bookingId}/status?status=${status}`,
       {},
-      {
-        headers: this.getAuthHeaders()
-      }
+      { headers: this.getAuthHeaders() }
     );
   }
 }

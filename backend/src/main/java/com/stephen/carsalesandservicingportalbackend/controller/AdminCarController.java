@@ -27,4 +27,9 @@ public class AdminCarController {
     ) {
         return carService.updateCarStatus(carId, status);
     }
+
+    @PutMapping("/{carId}/remove")
+    public Car removeCar(@PathVariable Long carId) {
+        return carService.removeCar(carId);
+    }
 }
