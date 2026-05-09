@@ -17,6 +17,8 @@ export class Admin implements OnInit {
   cars: any[] = [];
 
   categoryId: number | null = null;
+  categoryName = '';
+
   make = '';
   model = '';
   year: number | null = null;
@@ -36,6 +38,7 @@ export class Admin implements OnInit {
   private carApiUrl = 'http://localhost:8080/api/admin/cars';
   private publicCarApiUrl = 'http://localhost:8080/api/cars';
   private categoryApiUrl = 'http://localhost:8080/api/categories';
+  private adminCategoryApiUrl = 'http://localhost:8080/api/admin/categories';
   private bookingApiUrl = 'http://localhost:8080/api/admin/bookings';
   private userApiUrl = 'http://localhost:8080/api/admin/users';
 
@@ -80,6 +83,31 @@ export class Admin implements OnInit {
     });
   }
 
+  createCategory() {
+    if (!this.categoryName.trim()) {
+      this.message = 'Enter category name';
+      this.isError = true;
+      return;
+    }
+
+    this.http.post(
+      `${this.adminCategoryApiUrl}?categoryName=${this.categoryName}`,
+      {},
+      { headers: this.getHeaders() }
+    ).subscribe({
+      next: () => {
+        this.message = 'Category added successfully';
+        this.isError = false;
+        this.categoryName = '';
+        this.loadCategories();
+      },
+      error: () => {
+        this.message = 'Failed to add category';
+        this.isError = true;
+      }
+    });
+  }
+
   loadCars() {
     this.http.get<any[]>(this.publicCarApiUrl).subscribe({
       next: (response) => {
@@ -109,12 +137,10 @@ export class Admin implements OnInit {
       next: () => {
         this.message = 'Car added successfully';
         this.isError = false;
-
         this.make = '';
         this.model = '';
         this.year = null;
         this.price = null;
-
         this.loadCars();
       },
       error: () => {
@@ -197,9 +223,7 @@ export class Admin implements OnInit {
         this.message = 'Booking status updated';
         this.isError = false;
 
-        const booking = this.bookings.find(
-          b => b.bookingId === bookingId
-        );
+        const booking = this.bookings.find(b => b.bookingId === bookingId);
 
         if (booking) {
           booking.bookingStatus = status;

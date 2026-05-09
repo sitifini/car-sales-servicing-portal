@@ -28,9 +28,36 @@
 
   </div>
 
+  <!-- CAR MANAGEMENT -->
+
   <div *ngIf="activeTab === 'cars'">
 
     <div class="admin-grid">
+
+      <!-- ADD CATEGORY -->
+
+      <section class="admin-card">
+
+        <h3>Add Category</h3>
+
+        <form (ngSubmit)="createCategory()">
+
+          <label>Category Name</label>
+
+          <input
+            type="text"
+            name="categoryName"
+            [(ngModel)]="categoryName">
+
+          <button type="submit">
+            Add Category
+          </button>
+
+        </form>
+
+      </section>
+
+      <!-- ADD CAR -->
 
       <section class="admin-card">
 
@@ -39,70 +66,133 @@
         <form (ngSubmit)="createCar()">
 
           <label>Category</label>
-          <select name="categoryId" [(ngModel)]="categoryId">
-            <option [ngValue]="null">-- Select category --</option>
+
+          <select
+            name="categoryId"
+            [(ngModel)]="categoryId">
+
+            <option [ngValue]="null">
+              -- Select category --
+            </option>
+
             <option
               *ngFor="let category of categories"
               [ngValue]="category.categoryId">
+
               {{ category.categoryName }}
+
             </option>
+
           </select>
 
           <label>Make</label>
-          <input type="text" name="make" [(ngModel)]="make">
+
+          <input
+            type="text"
+            name="make"
+            [(ngModel)]="make">
 
           <label>Model</label>
-          <input type="text" name="model" [(ngModel)]="model">
+
+          <input
+            type="text"
+            name="model"
+            [(ngModel)]="model">
 
           <label>Year</label>
-          <input type="number" name="year" [(ngModel)]="year">
+
+          <input
+            type="number"
+            name="year"
+            [(ngModel)]="year">
 
           <label>Price</label>
-          <input type="number" name="price" [(ngModel)]="price">
 
-          <button type="submit">Add Car</button>
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="price">
 
-        </form>
-
-      </section>
-
-      <section class="admin-card">
-
-        <h3>Update / Remove Car</h3>
-
-        <form (ngSubmit)="updateStatus()">
-
-          <label>Select Car</label>
-          <select name="carId" [(ngModel)]="carId">
-            <option [ngValue]="null">-- Select car --</option>
-            <option
-              *ngFor="let car of cars"
-              [ngValue]="car.carId">
-              {{ car.make }} {{ car.model }} ({{ car.year }}) - {{ car.listingStatus }}
-            </option>
-          </select>
-
-          <label>Status</label>
-          <select name="status" [(ngModel)]="status">
-            <option value="AVAILABLE">Available</option>
-            <option value="SOLD">Sold</option>
-          </select>
-
-          <button type="submit">Update Status</button>
+          <button type="submit">
+            Add Car
+          </button>
 
         </form>
-
-        <br>
-
-        <button type="button" (click)="removeCar()">
-          Remove Car
-        </button>
 
       </section>
 
     </div>
 
+    <!-- UPDATE / REMOVE CAR -->
+
+    <section class="admin-card">
+
+      <h3>Update / Remove Car</h3>
+
+      <form (ngSubmit)="updateStatus()">
+
+        <label>Select Car</label>
+
+        <select
+          name="carId"
+          [(ngModel)]="carId">
+
+          <option [ngValue]="null">
+            -- Select car --
+          </option>
+
+          <option
+            *ngFor="let car of cars"
+            [ngValue]="car.carId">
+
+            {{ car.make }} {{ car.model }}
+            ({{ car.year }})
+            - {{ car.listingStatus }}
+
+          </option>
+
+        </select>
+
+        <label>Status</label>
+
+        <select
+          name="status"
+          [(ngModel)]="status">
+
+          <option value="AVAILABLE">
+            Available
+          </option>
+
+          <option value="SOLD">
+            Sold
+          </option>
+
+        </select>
+
+        <div class="action-row">
+
+          <button type="submit">
+            Update Status
+          </button>
+
+          <button
+            type="button"
+            class="danger-btn"
+            (click)="removeCar()">
+
+            Remove Car
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
   </div>
+
+  <!-- BOOKING MANAGEMENT -->
 
   <div *ngIf="activeTab === 'bookings'">
 
@@ -115,39 +205,52 @@
         <table *ngIf="bookings.length > 0">
 
           <thead>
-            <tr>
-              <th>ID</th>
-              <th>User</th>
-              <th>Car ID</th>
-              <th>Type</th>
-              <th>Scheduled Time</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Car ID</th>
+            <th>Type</th>
+            <th>Scheduled Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
           </thead>
 
           <tbody>
 
-            <tr *ngFor="let booking of bookings">
+          <tr *ngFor="let booking of bookings">
 
-              <td>{{ booking.bookingId }}</td>
-              <td>{{ booking.user.userEmail }}</td>
-              <td>{{ booking.carId }}</td>
-              <td>{{ booking.bookingType }}</td>
-              <td>{{ booking.scheduledTime | date:'medium' }}</td>
-              <td>{{ booking.bookingStatus }}</td>
+            <td>{{ booking.bookingId }}</td>
 
-              <td>
-                <button (click)="changeBookingStatus(booking.bookingId, 'COMPLETED')">
-                  Complete
-                </button>
+            <td>{{ booking.user.userEmail }}</td>
 
-                <button (click)="changeBookingStatus(booking.bookingId, 'CANCELLED')">
-                  Cancel
-                </button>
-              </td>
+            <td>{{ booking.carId }}</td>
 
-            </tr>
+            <td>{{ booking.bookingType }}</td>
+
+            <td>{{ booking.scheduledTime | date:'medium' }}</td>
+
+            <td>{{ booking.bookingStatus }}</td>
+
+            <td>
+
+              <button
+                (click)="changeBookingStatus(booking.bookingId, 'COMPLETED')">
+
+                Complete
+
+              </button>
+
+              <button
+                (click)="changeBookingStatus(booking.bookingId, 'CANCELLED')">
+
+                Cancel
+
+              </button>
+
+            </td>
+
+          </tr>
 
           </tbody>
 
@@ -163,6 +266,8 @@
 
   </div>
 
+  <!-- USER MANAGEMENT -->
+
   <div *ngIf="activeTab === 'users'">
 
     <section class="admin-card">
@@ -172,15 +277,31 @@
       <form (ngSubmit)="updateUserStatus()">
 
         <label>User ID</label>
-        <input type="number" name="userId" [(ngModel)]="userId">
+
+        <input
+          type="number"
+          name="userId"
+          [(ngModel)]="userId">
 
         <label>Status</label>
-        <select name="userStatus" [(ngModel)]="userStatus">
-          <option value="ACTIVE">Active</option>
-          <option value="INACTIVE">Inactive</option>
+
+        <select
+          name="userStatus"
+          [(ngModel)]="userStatus">
+
+          <option value="ACTIVE">
+            Active
+          </option>
+
+          <option value="INACTIVE">
+            Inactive
+          </option>
+
         </select>
 
-        <button type="submit">Update User Status</button>
+        <button type="submit">
+          Update User Status
+        </button>
 
       </form>
 
