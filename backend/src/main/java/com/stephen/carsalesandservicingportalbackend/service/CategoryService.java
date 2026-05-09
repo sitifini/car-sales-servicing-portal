@@ -18,4 +18,11 @@ public class CategoryService {
     public List<Category> getAllCategories() {
         return categoryRepository.findAll();
     }
+
+    public Category createCategory(String categoryName) {
+        Category category = new Category();
+        category.setCategoryName(categoryName);
+
+        return categoryRepository.save(category);
+    }
 }

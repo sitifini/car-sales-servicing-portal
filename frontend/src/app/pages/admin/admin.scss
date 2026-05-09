@@ -93,3 +93,16 @@ td button {
 .message {
   margin-bottom: 18px;
 }
+.action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.danger-btn {
+  background: #dc2626;
+}
+
+.danger-btn:hover {
+  background: #b91c1c;
+}
