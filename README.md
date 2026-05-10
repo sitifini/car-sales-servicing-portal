@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Car Sales and Servicing Portal is a full-stack web application developed as part of an MSc Software Engineering project. 
+The Car Sales and Servicing Portal is a full-stack web application developed as part of an MSc Software Engineering assignment. 
 The system enables customers to browse available vehicles, create bookings for test drives or servicing appointments, 
 and manage their bookings through a secure online platform. Administrators can manage vehicle listings, bookings, categories,
 and user accounts through a dedicated administration dashboard.
@@ -52,7 +52,7 @@ The project was developed using:
 
 # Project Structure
 
-```text id="qgmnfq"
+```
 carsalesandservicingportal/
 │
 ├── Backend
@@ -84,15 +84,15 @@ Before running the project, ensure the following software is installed:
 
 Open a terminal and run:
 
-```bash id="dddrup"
-git clone <repository-url>
-```
+
+git clone https://github.com/sitifini/car-sales-servicing-portal.git
+
 
 Navigate into the project folder:
 
-```bash id="d5h4g2"
+
 cd carsalesandservicingportal
-```
+
 
 ---
 
@@ -102,29 +102,24 @@ cd carsalesandservicingportal
 
 Open PostgreSQL and run:
 
-```sql id="xj0k5r"
-CREATE DATABASE carsalesdb;
-```
 
----
+CREATE DATABASE carsalesdb;
+
 
 ## Step 2: Configure Database Connection
 
 Open:
 
-```text id="saz0ho"
 Backend/src/main/resources/application.properties
-```
 
 Update the following values:
 
-```properties id="z3sy2s"
 spring.datasource.url=jdbc:postgresql://localhost:5432/carsalesdb
 spring.datasource.username=postgres
 spring.datasource.password=yourpassword
 
 spring.jpa.hibernate.ddl-auto=update
-```
+
 
 ---
 
@@ -132,9 +127,8 @@ spring.jpa.hibernate.ddl-auto=update
 
 The database tables are automatically created when the backend application starts because Hibernate is configured with:
 
-```properties id="z22d8f"
 spring.jpa.hibernate.ddl-auto=update
-```
+
 
 No manual SQL table creation scripts are required.
 
@@ -146,9 +140,8 @@ No manual SQL table creation scripts are required.
 
 Navigate to:
 
-```bash id="wh0hn0"
 cd Backend
-```
+
 
 ---
 
@@ -156,15 +149,13 @@ cd Backend
 
 Run:
 
-```bash id="1yvzw7"
 .\mvnw spring-boot:run
-```
+
 
 The backend will start on:
 
-```text id="hn8a6d"
 http://localhost:8080
-```
+
 
 ---
 
@@ -174,9 +165,8 @@ http://localhost:8080
 
 Navigate to:
 
-```bash id="uj2nn1"
 cd Frontend
-```
+
 
 ---
 
@@ -184,9 +174,8 @@ cd Frontend
 
 Run:
 
-```bash id="q3m8xv"
 npm install
-```
+
 
 ---
 
@@ -194,21 +183,18 @@ npm install
 
 Run:
 
-```bash id="4j3oqh"
 ng serve
-```
+
 
 The frontend will start on:
 
-```text id="o7jddg"
 http://localhost:4200
-```
+
 
 Open the application in a browser:
 
-```text id="5e4zjx"
 http://localhost:4200
-```
+
 
 ---
 
@@ -226,10 +212,9 @@ Register a user account through the frontend application.
 
 Example:
 
-```text id="w1ux3v"
 Email: admin@example.com
 Password: password123
-```
+
 
 ---
 
@@ -237,11 +222,10 @@ Password: password123
 
 Open PostgreSQL and run:
 
-```sql id="1wgrqa"
 UPDATE users
 SET user_role = 'ADMIN'
 WHERE user_email = 'admin@example.com';
-```
+
 
 The account can now access the Admin Dashboard.
 
@@ -292,23 +276,18 @@ The project includes:
 * Unit testing using JUnit 5 and Mockito
 * Code coverage reporting using JaCoCo
 
-Run tests using:
+In the backend terminal Run tests using:
 
-```bash id="eqt87g"
 .\mvnw.cmd test
-```
 
-Generate JaCoCo report using:
+Generate JaCoCo report in the backend terminal using:
 
-```bash id="gb6lqy"
 .\mvnw.cmd verify
-```
+
 
 Open the coverage report:
 
-```text id="3v7hlm"
-target/site/jacoco/index.html
-```
+car-sales-servicing-portal/backend/target/site/jacoco/index.html
 
 ---
 
